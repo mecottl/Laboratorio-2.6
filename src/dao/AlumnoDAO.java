@@ -58,4 +58,27 @@ public class AlumnoDAO {
             ps.executeUpdate();
         }
     }
+
+    public void crear(AlumnoModel alumno) throws SQLException {
+        String sql = "INSERT INTO alumnos (matricula, nombre, apellidoPaterno, apellidoMaterno, correo, idEmpresa) VALUES (?,?,?,?,?,?)";
+
+        try (Connection con = Conexion.getConexion();
+                PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ps.setString(1, alumno.getMatricula());
+            ps.setString(2, alumno.getNombre());
+            ps.setString(3, alumno.getApellidoPaterno());
+            ps.setString(4, alumno.getApellidoMaterno());
+            ps.setString(5, alumno.getCorreo());
+
+            if (alumno.getIdEmpresa() == null) {
+                ps.setNull(6, java.sql.Types.INTEGER);
+            } else {
+                ps.setInt(6, alumno.getIdEmpresa());
+            }
+
+            ps.executeUpdate();
+        }
+    }
+
 }

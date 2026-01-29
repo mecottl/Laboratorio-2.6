@@ -2,6 +2,7 @@ package views;
 
 import controllers.AlumnoController;
 import models.AlumnoModel;
+import models.EmpresaModel;
 
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
@@ -84,19 +85,27 @@ public class AlumnoView extends JFrame {
         return a;
     }
 
-    public AlumnoModel mostrarFormulario(AlumnoModel alumno) {
+    public AlumnoModel mostrarFormulario(AlumnoModel alumno, List<EmpresaModel> empresas) {
         JTextField txtNombre = new JTextField(alumno.getNombre());
         JTextField txtApeP = new JTextField(alumno.getApellidoPaterno());
         JTextField txtApeM = new JTextField(alumno.getApellidoMaterno());
         JTextField txtCorreo = new JTextField(alumno.getCorreo());
-        JTextField txtEmpresa = new JTextField(String.valueOf(alumno.getIdEmpresa()));
+        JComboBox<EmpresaModel> comboEmpresas = new JComboBox<>(
+                new DefaultComboBoxModel<>(empresas.toArray(new EmpresaModel[0])));
+
+        for (EmpresaModel e : empresas) {
+            if (e.getId() == alumno.getIdEmpresa()) {
+                comboEmpresas.setSelectedItem(e);
+                break;
+            }
+        }
 
         Object[] campos = {
                 "Nombre:", txtNombre,
                 "Apellido Paterno:", txtApeP,
-                "Apellido Paterno:", txtApeM,
+                "Apellido Materno:", txtApeM,
                 "Correo:", txtCorreo,
-                "Empresa:", txtEmpresa,
+                "Empresa:", comboEmpresas
         };
 
         int opcion = JOptionPane.showConfirmDialog(this, campos, "Editar Alumno: " + alumno.getMatricula(),
@@ -107,7 +116,42 @@ public class AlumnoView extends JFrame {
             alumno.setApellidoPaterno(txtApeP.getText());
             alumno.setApellidoMaterno(txtApeM.getText());
             alumno.setCorreo(txtCorreo.getText());
-            alumno.setIdEmpresa(Integer.parseInt(txtEmpresa.getText()));
+            EmpresaModel emp = (EmpresaModel) comboEmpresas.getSelectedItem();
+            alumno.setIdEmpresa(emp.getId());
+            return alumno;
+        }
+        return null;
+    }
+
+    public AlumnoModel crearAlumno(AlumnoModel alumno, List<EmpresaModel> empresas) {
+        JTextField txtMatricula = new JTextField();
+        JTextField txtNombre = new JTextField();
+        JTextField txtApeP = new JTextField();
+        JTextField txtApeM = new JTextField();
+        JTextField txtCorreo = new JTextField();
+        JComboBox<EmpresaModel> comboEmpresas = new JComboBox<>(
+                new DefaultComboBoxModel<>(empresas.toArray(new EmpresaModel[0])));
+
+        Object[] campos = {
+                "Matrícula:", txtMatricula,
+                "Nombre:", txtNombre,
+                "Apellido Paterno:", txtApeP,
+                "Apellido Materno:", txtApeM,
+                "Correo:", txtCorreo,
+                "Empresa:", comboEmpresas
+        };
+
+        int opcion = JOptionPane.showConfirmDialog(this, campos, "Nuevo Alumno",
+                JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE);
+
+        if (opcion == JOptionPane.OK_OPTION) {
+            alumno.setMatricula(txtMatricula.getText());
+            alumno.setNombre(txtNombre.getText());
+            alumno.setApellidoPaterno(txtApeP.getText());
+            alumno.setApellidoMaterno(txtApeM.getText());
+            alumno.setCorreo(txtCorreo.getText());
+            EmpresaModel emp = (EmpresaModel) comboEmpresas.getSelectedItem();
+            alumno.setIdEmpresa(emp != null ? emp.getId() : null);
             return alumno;
         }
         return null;
