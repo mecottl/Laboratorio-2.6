@@ -14,6 +14,6 @@ public class EmpresaModel {
 
     @Override
     public String toString() {
-        return nombre; 
+        return this.nombre; 
     }
 }

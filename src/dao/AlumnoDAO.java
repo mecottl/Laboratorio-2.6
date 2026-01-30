@@ -10,20 +10,33 @@ public class AlumnoDAO {
 
     public List<AlumnoModel> listar() throws SQLException {
         List<AlumnoModel> lista = new ArrayList<>();
-        String sql = "SELECT * FROM alumnos";
+        String sql = """
+                    SELECT alumnos.*, empresas.nombre AS nombreEmpresa
+                    FROM alumnos
+                    LEFT JOIN empresas
+                    ON alumnos.idEmpresa = empresas.idEmpresa
+                """;
 
         try (Connection con = Conexion.getConexion();
                 PreparedStatement ps = con.prepareStatement(sql);
                 ResultSet rs = ps.executeQuery()) {
 
             while (rs.next()) {
-                lista.add(new AlumnoModel(
+                AlumnoModel alumno = new AlumnoModel(
                         rs.getString("Matricula"),
                         rs.getString("Nombre"),
                         rs.getString("ApellidoPaterno"),
                         rs.getString("ApellidoMaterno"),
                         rs.getString("Correo"),
-                        (Integer) rs.getObject("idEmpresa")));
+                        (Integer) rs.getObject("idEmpresa"));
+
+                Object idObj = rs.getObject("idEmpresa");
+                if (idObj != null) {
+                    alumno.setIdEmpresa((Integer) idObj);
+                }
+                alumno.setNombreEmpresa(rs.getString("nombreEmpresa"));
+
+                lista.add(alumno);
             }
         }
         return lista;

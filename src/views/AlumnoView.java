@@ -22,8 +22,12 @@ public class AlumnoView extends JFrame {
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
         modelo = new DefaultTableModel(
-                new String[] { "Matricula", "Nombre", "Apellido P", "Apellido M", "Correo", "Empresa" }, 0);
+                new String[] { "Matricula", "Nombre", "Apellido P", "Apellido M", "Correo", "Empresa", "idEmpresa" },
+                0);
         tabla = new JTable(modelo);
+        tabla.getColumnModel().getColumn(6).setMinWidth(0);
+        tabla.getColumnModel().getColumn(6).setMaxWidth(0);
+        tabla.getColumnModel().getColumn(6).setWidth(0);
 
         JButton btnCrear = new JButton("Añadir");
         btnCrear.addActionListener(e -> controller.crear());
@@ -69,6 +73,7 @@ public class AlumnoView extends JFrame {
                     a.getApellidoPaterno(),
                     a.getApellidoMaterno(),
                     a.getCorreo(),
+                    a.getNombreEmpresa(),
                     a.getIdEmpresa()
             });
         }
@@ -81,7 +86,8 @@ public class AlumnoView extends JFrame {
         a.setApellidoPaterno((String) modelo.getValueAt(row, 2));
         a.setApellidoMaterno((String) modelo.getValueAt(row, 3));
         a.setCorreo((String) modelo.getValueAt(row, 4));
-        a.setIdEmpresa((Integer) modelo.getValueAt(row, 5));
+        a.setNombreEmpresa(modelo.getValueAt(row, 5).toString());
+        a.setIdEmpresa((Integer) modelo.getValueAt(row, 6));
         return a;
     }
 
@@ -117,7 +123,9 @@ public class AlumnoView extends JFrame {
             alumno.setApellidoMaterno(txtApeM.getText());
             alumno.setCorreo(txtCorreo.getText());
             EmpresaModel emp = (EmpresaModel) comboEmpresas.getSelectedItem();
-            alumno.setIdEmpresa(emp.getId());
+            if (emp != null) {
+                alumno.setIdEmpresa(emp.getId());
+            }
             return alumno;
         }
         return null;

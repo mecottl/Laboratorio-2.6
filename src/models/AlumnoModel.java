@@ -7,6 +7,7 @@ public class AlumnoModel {
     private String apellidoMaterno;
     private String correo;
     private Integer idEmpresa;
+    private String nombreEmpresa;
 
     public AlumnoModel() {
     }
@@ -53,6 +54,13 @@ public class AlumnoModel {
     }
     public void setCorreo(String correo) {
         this.correo = correo;
+    }
+
+    public String getNombreEmpresa() {
+        return nombreEmpresa;
+    }
+    public void setNombreEmpresa (String nombreEmpresa) {
+        this.nombreEmpresa = nombreEmpresa;
     }
 
     public Integer getIdEmpresa() {
